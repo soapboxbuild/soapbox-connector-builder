@@ -1,8 +1,14 @@
 {
   "name": "soapbox-connector-builder",
   "version": "0.1.0",
-  "description": "Build portable MCP connector plugins for Soapbox and Claude Code — the standard for bundling MCP servers with skills, commands, and marketplace metadata.",
-  "author": { "name": "Soapbox", "url": "https://soapbox.build" },
+  "description": "Build portable MCP connector plugins for Soapbox and Claude Code \u2014 the standard for bundling MCP servers with skills, commands, and marketplace metadata.",
+  "author": {
+    "name": "Soapbox",
+    "url": "https://soapbox.build"
+  },
   "homepage": "https://github.com/soapboxbuild/soapbox-connector-builder",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "skills": [
+    "skills"
+  ]
 }
