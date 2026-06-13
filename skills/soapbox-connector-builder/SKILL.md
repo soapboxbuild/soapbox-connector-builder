@@ -15,23 +15,46 @@ Use this skill when:
 - Adding skills and commands to a bare MCP server repository
 - Auditing an existing connector for standards compliance
 
-## Standard Directory Structure
+## Standard Directory Structure (Tablestakes)
+
+Every connector plugin MUST have all of these. Missing any = not shippable.
 
 ```
 {service}-mcp/
-  .mcp.json                          # Claude Code MCP config (auto-loaded)
+  .mcp.json                          # ★ Claude Code MCP config (auto-loaded)
   .claude-plugin/
-    plugin.json                      # Plugin identity and metadata
-    marketplace.json                 # Soapbox marketplace listing
+    plugin.json                      # ★ Plugin identity and metadata
+    marketplace.json                 # ★ Soapbox marketplace listing
   skills/
     {service}/
-      SKILL.md                       # Capability skill for Claude agents
+      SKILL.md                       # ★ Capability skill for Claude agents
   commands/
-    {operation}.md                   # Slash commands for key operations
-  logo.svg (or logo.ico)             # Plugin icon (from company favicon)
-  README.md                          # Setup and usage documentation
-  src/                               # MCP server source (do not modify)
-  dist/                              # Compiled output (do not modify)
+    {operation}.md                   # ★ Slash commands (3+ key operations)
+  agents/
+    subagents/
+      {service}-specialist.md        # ★ Specialist subagent for complex tasks
+    workflows/
+      {service}-workflow.md          # ★ Multi-step orchestration workflow
+  logo.svg (or logo.ico)             # ★ Plugin icon (fetch from company favicon)
+  README.md                          # ★ Setup and usage documentation
+  src/                               # MCP server source
+  dist/                              # Compiled output
+```
+
+## GitHub Repo + Railway Auto-Deploy (Tablestakes)
+
+Every MCP server MUST:
+1. **Live in `soapboxbuild/` on GitHub** — `gh repo create soapboxbuild/{service}-mcp --public --source=. --push`
+2. **Be connected to Railway via GitHub** — Railway service → Settings → Source → connect to the soapboxbuild repo
+3. **Auto-deploy on push** — once connected, every `git push` triggers a Railway rebuild
+
+Why: a service deployed from local source (railway up) drifts from the repo. Connecting the repo ensures the deployed code always matches the commit history and enables rollback.
+
+```bash
+# After creating the repo, connect Railway:
+railway link {project-id}
+railway service {service-name}
+# Then connect via Railway dashboard: Service → Settings → Source → GitHub → soapboxbuild/{service}-mcp
 ```
 
 ## .mcp.json — Claude Code MCP Config
