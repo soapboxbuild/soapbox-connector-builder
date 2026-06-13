@@ -1,0 +1,10 @@
+{
+  "name": "soapbox-connector-builder-plugins",
+  "owner": { "name": "Soapbox", "url": "https://soapbox.build" },
+  "plugins": [{
+    "name": "soapbox-connector-builder",
+    "source": { "source": "github", "repo": "soapboxbuild/soapbox-connector-builder" },
+    "description": "Build portable MCP connector plugins for Soapbox and Claude Code.",
+    "version": "0.1.0"
+  }]
+}
